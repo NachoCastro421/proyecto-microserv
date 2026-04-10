@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: earlybuy-mongodb
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: earlybuy
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - earlybuy-network
+
+  earlybuy-service:
+    build: .
+    container_name: earlybuy-service
+    ports:
+      - "3005:3005"
+    environment:
+      PORT: 3005
+      NODE_ENV: development
+      MONGO_URL: mongodb://mongodb:27017/earlybuy
+      JWT_SECRET: tu_secret_key_super_seguro
+      AUTH_SERVICE_URL: http://localhost:3000
+    depends_on:
+      - mongodb
+    networks:
+      - earlybuy-network
+    volumes:
+      - ./src:/app/src
+
+volumes:
+  mongodb_data:
+
+networks:
+  earlybuy-network:
+    driver: bridge
