@@ -18,6 +18,7 @@ class EarlyBuyEventConsumerService {
 
       // Declarar exchanges
       await RabbitMQService.declareFanoutExchange('catalog.events');
+      await RabbitMQService.declareFanoutExchange('earlybuy.events');
 
       // Declarar queue para stock updates
       await RabbitMQService.declareQueue('earlybuy.stock-updates', {
